@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Movimento em Casa — Rotina Segura em Espaço Pequeno (ODS 3)</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2314532d'/%3E%3Cpath d='M20 44L32 18L44 44H36L32 34L28 44H20Z' fill='%23dcfce7'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="app-header">
+    <div class="container" style="padding: 0;">
+      <div class="header-top">
+        <div>
+          <h1>Movimento em Casa</h1>
+          <p>Projeto de Extensão (ODS 3.4 e 3.8) · Adultos iniciantes em espaços pequenos</p>
+        </div>
+        <div class="header-xp-pill" id="header-xp-pill">Nível 1 · 0 pts</div>
+      </div>
+    </div>
+  </header>
+
+  <nav class="bottom-nav" aria-label="Navegação principal">
+    <button type="button" class="nav-btn active" data-tab="gerador">Rotina</button>
+    <button type="button" class="nav-btn" data-tab="tutoriais">Como executar</button>
+    <button type="button" class="nav-btn" data-tab="progresso">4 Semanas</button>
+  </nav>
+
+  <main class="container">
+    <section class="safety-banner" aria-label="Aviso de segurança e limite educativo">
+      <strong>Aviso educativo:</strong> Este app é voltado a <strong>adultos saudáveis iniciantes</strong> em quitinetes ou salas pequenas. Ele <strong>não prescreve treino individualizado, reabilitação ou diagnóstico</strong>. Pare imediatamente se sentir dor aguda, tontura ou falta de ar.
+    </section>
+
+    <section id="tab-gerador">
+      <div id="parq-card" class="card">
+        <h2>1. Triagem rápida de segurança (PAR-Q)</h2>
+        <p class="helper-text" style="margin-bottom: 12px;">
+          Responda antes de gerar sua primeira rotina. Se marcar <strong>Sim</strong> em qualquer pergunta, o gerador é bloqueado por segurança.
+        </p>
+
+        <form id="parq-form">
+          <div class="parq-item">
+            <p>1. Você já sentiu dor no peito durante atividades físicas ou nos últimos 30 dias?</p>
+            <div class="chip-group">
+              <label class="chip-option"><input type="radio" name="q1" value="nao" required /><span>Não</span></label>
+              <label class="chip-option"><input type="radio" name="q1" value="sim" /><span>Sim</span></label>
+            </div>
+          </div>
+
+          <div class="parq-item">
+            <p>2. Você sente tontura, desequilíbrio ou já teve desmaio recente?</p>
+            <div class="chip-group">
+              <label class="chip-option"><input type="radio" name="q2" value="nao" required /><span>Não</span></label>
+              <label class="chip-option"><input type="radio" name="q2" value="sim" /><span>Sim</span></label>
+            </div>
+          </div>
+
+          <div class="parq-item">
+            <p>3. Tem algum problema articular ou ósseo (joelho, coluna, ombro) que piore com movimento?</p>
+            <div class="chip-group">
+              <label class="chip-option"><input type="radio" name="q3" value="nao" required /><span>Não</span></label>
+              <label class="chip-option"><input type="radio" name="q3" value="sim" /><span>Sim</span></label>
+            </div>
+          </div>
+
+          <div class="parq-item">
+            <p>4. Algum médico já disse que você tem problema cardíaco ou recomendou exercício apenas com supervisão?</p>
+            <div class="chip-group">
+              <label class="chip-option"><input type="radio" name="q4" value="nao" required /><span>Não</span></label>
+              <label class="chip-option"><input type="radio" name="q4" value="sim" /><span>Sim</span></label>
+            </div>
+          </div>
+
+          <button type="submit" class="btn btn-primary">Confirmar triagem e liberar gerador</button>
+        </form>
+
+        <div id="parq-blocked" class="danger-box hidden" role="alert">
+          <strong>Geração bloqueada por segurança</strong>
+          <p style="margin: 8px 0;">
+            Como você marcou <strong>Sim</strong> em pelo menos um item, não é seguro iniciar sem avaliação. Procure a <strong>Unidade Básica de Saúde (UBS)</strong> mais próxima ou um(a) profissional de saúde/Educação Física habilitado(a) antes de se exercitar.
+          </p>
+          <button type="button" id="parq-reset-btn" class="btn btn-outline btn-sm">Refazer triagem</button>
+        </div>
+      </div>
+
+      <div id="generator-area" class="hidden">
+        <div class="card">
+          <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap;">
+            <h2 style="margin: 0;">Monte sua rotina caseira</h2>
+            <button type="button" id="reopen-parq-btn" class="btn btn-outline btn-sm">Rever triagem PAR-Q</button>
+          </div>
+
+          <form id="generator-form" style="margin-top: 14px;">
+            <div class="grid-2">
+              <div class="field-group">
+                <span class="field-label">Semana atual (progressão)</span>
+                <div class="chip-group">
+                  <label class="chip-option"><input type="radio" name="semana" value="1" checked /><span>Sem 1</span></label>
+                  <label class="chip-option"><input type="radio" name="semana" value="2" /><span>Sem 2</span></label>
+                  <label class="chip-option"><input type="radio" name="semana" value="3" /><span>Sem 3</span></label>
+                  <label class="chip-option"><input type="radio" name="semana" value="4" /><span>Sem 4</span></label>
+                </div>
+              </div>
+
+              <div class="field-group">
+                <span class="field-label">Tempo disponível</span>
+                <div class="chip-group">
+                  <label class="chip-option"><input type="radio" name="tempo" value="10" checked /><span>10 min</span></label>
+                  <label class="chip-option"><input type="radio" name="tempo" value="15" /><span>15 min</span></label>
+                  <label class="chip-option"><input type="radio" name="tempo" value="20" /><span>20 min</span></label>
+                </div>
+              </div>
+            </div>
+
+            <div class="field-group">
+              <span class="field-label">Espaço disponível</span>
+              <div class="chip-group">
+                <label class="chip-option"><input type="radio" name="espaco" value="quitinete" checked /><span>Quitinete / quarto (~1,5 m², pouco deslocamento)</span></label>
+                <label class="chip-option"><input type="radio" name="espaco" value="sala" /><span>Sala pequena</span></label>
+              </div>
+            </div>
+
+            <div class="field-group">
+              <span class="field-label">Recursos seguros disponíveis</span>
+              <p class="helper-text">Garrafa PET: água ≈ 1 kg/L · areia seca ≈ 1,5 kg/L. Proibido: vidro, sacola plástica, banco giratório ou tapete solto.</p>
+              <div class="chip-group">
+                <label class="chip-option"><input type="checkbox" name="recurso" value="nada" checked /><span>Só peso do corpo</span></label>
+                <label class="chip-option"><input type="checkbox" name="recurso" value="parede" checked /><span>Parede livre</span></label>
+                <label class="chip-option"><input type="checkbox" name="recurso" value="cadeira" /><span>Cadeira firme</span></label>
+                <label class="chip-option"><input type="checkbox" name="recurso" value="degrau" /><span>Degrau fixo</span></label>
+                <label class="chip-option"><input type="checkbox" name="recurso" value="garrafa_pet" /><span>Garrafa PET</span></label>
+                <label class="chip-option"><input type="checkbox" name="recurso" value="mochila" /><span>Mochila c/ livros</span></label>
+                <label class="chip-option"><input type="checkbox" name="recurso" value="faixa_elastica" /><span>Faixa elástica (comprada)</span></label>
+                <label class="chip-option"><input type="checkbox" name="recurso" value="corda" /><span>Corda simples (comprada)</span></label>
+              </div>
+            </div>
+
+            <div class="field-group">
+              <span class="field-label">Restrições práticas</span>
+              <div class="chip-group">
+                <label class="chip-option"><input type="checkbox" name="restricao" value="semImpacto" checked /><span>Sem impacto / pulo (apartamento)</span></label>
+                <label class="chip-option"><input type="checkbox" name="restricao" value="semChao" /><span>Sem deitar no chão</span></label>
+                <label class="chip-option"><input type="checkbox" name="restricao" value="semPunho" /><span>Sem apoio de punho</span></label>
+              </div>
+            </div>
+
+            <button type="submit" class="btn btn-primary">Gerar rotina segura</button>
+          </form>
+        </div>
+
+        <div id="routine-output" class="hidden">
+          <div class="card">
+            <h2 id="routine-title">Sua rotina</h2>
+            <p id="routine-meta" class="helper-text" style="margin-bottom: 12px;"></p>
+
+            <div id="execution-stage" class="execution-stage" aria-live="polite">
+              <div class="stage-phase" id="stage-phase">Aquecimento</div>
+              <div class="stage-title" id="stage-title">—</div>
+              <div class="stage-target" id="stage-target">—</div>
+              <div class="stage-timer" id="stage-timer">00:45</div>
+              <p id="stage-instr" style="margin: 6px 0;"></p>
+              <div class="stage-sub" id="stage-sub"></div>
+              <div class="execution-controls">
+                <button type="button" id="timer-toggle-btn" class="btn btn-secondary">Iniciar / Pausar</button>
+                <button type="button" id="next-ex-btn" class="btn btn-outline">Próximo passo →</button>
+              </div>
+            </div>
+
+            <div id="routine-list"></div>
+
+            <div class="card" style="background: var(--surface-alt); margin-top: 14px; margin-bottom: 0;">
+              <h3>Registrar sessão concluída (+50 pts)</h3>
+              <label for="rpe-input" class="field-label">Esforço percebido hoje (0 a 10): <strong id="rpe-display">4</strong>/10</label>
+              <input type="range" id="rpe-input" min="0" max="10" value="4" style="width: 100%; min-height: 44px;" />
+              <p class="helper-text" style="margin-bottom: 10px;">0 = repouso · 3–4 = leve · 5–6 = moderado · 8+ = muito intenso (reduza o ritmo se passar de 7).</p>
+              <button type="button" id="complete-session-btn" class="btn btn-primary">Concluir sessão e ganhar pontos</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="tab-tutoriais" class="hidden">
+      <div class="card">
+        <h2>Como executar (Curadoria auditada)</h2>
+        <p class="helper-text">
+          Links abrem sob demanda no YouTube (sem reprodução automática) para economizar sua franquia 4G.
+        </p>
+
+        <div class="field-group" style="margin-top: 12px;">
+          <label for="tut-equip-filter" class="field-label">Filtrar por equipamento</label>
+          <select id="tut-equip-filter" style="width: 100%; min-height: 44px; padding: 8px; border-radius: 10px; border: 2px solid var(--border);">
+            <option value="todos">Todos os equipamentos</option>
+            <option value="nada">Sem equipamento (só corpo)</option>
+            <option value="cadeira">Cadeira firme</option>
+            <option value="degrau">Degrau fixo</option>
+            <option value="garrafa_pet">Garrafa PET</option>
+            <option value="faixa_elastica">Faixa elástica (c/ substituto gratuito)</option>
+          </select>
+        </div>
+
+        <div class="chip-group">
+          <label class="chip-option"><input type="checkbox" id="tut-no-impact" checked /><span>Sem impacto</span></label>
+          <label class="chip-option"><input type="checkbox" id="tut-clear-audio" checked /><span>Legenda / áudio claro</span></label>
+        </div>
+      </div>
+
+      <div id="tutorials-list"></div>
+
+      <div class="card">
+        <h3>Registro de auditoria: vídeos descartados</h3>
+        <p class="helper-text" style="margin-bottom: 10px;">Documentação transparente de critérios para o relatório de extensão.</p>
+        <div id="rejected-list"></div>
+      </div>
+    </section>
+
+    <section id="tab-progresso" class="hidden">
+      <div id="gamification-hero" class="gamification-hero"></div>
+
+      <div class="card">
+        <h2>Conquistas da jornada</h2>
+        <p class="helper-text" style="margin-bottom: 12px;">Selos desbloqueados por consistência saudável, sem cobrança punitiva.</p>
+        <div id="badges-container" class="badges-grid"></div>
+      </div>
+
+      <div class="card">
+        <h2>Sua jornada de 4 semanas</h2>
+        <p class="helper-text" style="margin-bottom: 12px;">
+          Dados salvos apenas no seu aparelho (<code>localStorage</code>). Exporte o resumo anônimo ao final da Semana 1 e da Semana 4.
+        </p>
+        <div id="weeks-container" class="week-grid"></div>
+      </div>
+
+      <div class="card">
+        <h3>Exportar dados para o projeto de extensão</h3>
+        <div class="execution-controls">
+          <button type="button" id="export-csv-btn" class="btn btn-secondary">Exportar CSV</button>
+          <button type="button" id="export-json-btn" class="btn btn-outline">Exportar JSON</button>
+        </div>
+        <button type="button" id="clear-data-btn" class="btn btn-outline btn-sm" style="margin-top: 12px; width: 100%;">Limpar histórico local</button>
+      </div>
+    </section>
+
+    <footer class="app-footer">
+      <strong>Movimento em Casa · Extensão Universitária (ODS 3.4 e 3.8)</strong><br />
+      Conteúdo educativo para adultos saudáveis. Não substitui consulta médica ou orientação individualizada de Educação Física. Em caso de dúvida clínica, procure uma UBS.
+    </footer>
+  </main>
+
+  <div id="toast" class="toast hidden" role="status"></div>
+
+  <script src="data/exercises.js"></script>
+  <script src="data/tutorials.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
