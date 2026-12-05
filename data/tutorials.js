@@ -96,17 +96,12 @@ window.MOVIMENTO_DATA.APPROVED_TUTORIALS = [
 
 window.MOVIMENTO_DATA.REJECTED_TUTORIALS = [
   {
-    titulo: "Treino HIIT 15 Minutos Seca Tudo em Casa (Exemplo de descarte)",
-    fonte: "Busca genérica YouTube (descartado na curadoria)",
-    motivoDescarte: "Ritmo inviável para iniciante: transições de 5s com saltos contínuos (alto impacto), inadequado para apartamentos e sedentários."
-  },
-  {
-    titulo: "Treino de Costas Completo em Casa Sem Equipamento (Exemplo de descarte)",
+    titulo: "Treino de Costas Completo em Casa Sem Equipamento",
     fonte: "Busca genérica YouTube (descartado na curadoria)",
     motivoDescarte: "Equipamento escondido: o título promete sem equipamento, mas aos 2 min exige barra fixa de porta e colchonete espesso."
   },
   {
-    titulo: "Agachamento Livre Avançado com Música Alta (Exemplo de descarte)",
+    titulo: "Agachamento Livre Avançado com Música Alta",
     fonte: "Busca genérica YouTube (descartado na curadoria)",
     motivoDescarte: "Áudio ruim e sem legenda: música eletrônica acima da voz do instrutor impede compreensão com o celular a 1 metro."
   }
