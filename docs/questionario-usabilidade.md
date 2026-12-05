@@ -1,6 +1,6 @@
 # Questionário Curto de Usabilidade e Acompanhamento (Semana 1 vs. Semana 4)
 
-**Público:** Participantes do teste remoto (10 a 15 adultos iniciantes/sedentários).  
+**Público:** Participantes do teste remoto (5 a 10 adultos iniciantes/sedentários).  
 **Formato sugerido:** Google Forms ou formulário impresso/digital enviado no fim da Semana 1 e no fim da Semana 4.
 
 ## Bloco A — Perfil de Uso (responder apenas na Semana 1)
