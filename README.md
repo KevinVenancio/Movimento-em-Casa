@@ -1,6 +1,6 @@
 # Movimento em Casa — Projeto de Extensão (Sistemas de Informação | ODS 3)
 
-Web app leve, responsivo (mobile-first) e determinístico para adultos iniciantes ou sedentários em espaços reduzidos (quitinete, quarto ou sala pequena), alinhado às metas **3.4** e **3.8** do **ODS 3 (Saúde e Bem-Estar)**.
+Movimento em Casa é uma aplicação web leve, determinística e gratuita desenvolvida no âmbito de um projeto de extensão universitária em Sistemas de Informação, alinhado ao ODS 3 (Saúde e Bem-Estar — metas 3.4 e 3.8). Voltada a adultos iniciantes ou sedentários que vivem em quitinetes, quartos ou salas pequenas, a ferramenta gera sequências de exercícios de 10, 15 ou 20 minutos a partir do espaço e dos recursos disponíveis no domicílio, sem necessidade de academia, equipamentos pagos ou conexão contínua à internet. Conta com triagem preventiva PAR-Q, progressão guiada de 4 semanas por esforço percebido (RPE 0–10), substituto gratuito obrigatório para qualquer acessório comprado, modo de execução legível a 1 metro de distância e aba de tutoriais auditados sem reprodução automática.
 
 ## Arquitetura de Pastas
 
@@ -16,7 +16,6 @@ movimento-em-casa/
     ├── termo-consentimento.md     # TCLE simplificado + autorização de uso de imagem
     ├── roteiro-acao-presencial.md # Roteiro de 30–40 min para validação com 3–4 pessoas
     ├── questionario-usabilidade.md# Instrumento de usabilidade e comparação Semana 1 vs. Semana 4
-    └── checklist-evidencias.md    # Lista de prova documental para o relatório de extensão
 ```
 
 ## Princípios Técnicos
